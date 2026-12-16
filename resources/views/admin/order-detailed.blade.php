@@ -4,6 +4,18 @@
 @section('content')
 <div class="main">
 <h1 class="title-caption">Заказ № {{$order->id}}</h1>
+<h2 class="title-caption">Статус заказа</h2>
+<div>
+    <form action="{{route('status.change',$order->id)}}" method="POST">
+        @csrf 
+        @method('PATCH')
+        @foreach($order->allStatus() as $status)
+        <button type="submit" name="status" value="{{ $status->value}}" @disabled($order->status === $status)>
+            {{ $status->label() }}
+        </button>
+        @endforeach
+    </form>
+</div>
 
 <h2 class="title-caption">Товары</h2> 
     <div class="my-grid-cols-3">

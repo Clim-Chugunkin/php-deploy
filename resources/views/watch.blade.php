@@ -20,7 +20,13 @@
             </div>
 
             <!-- Кнопка добавления в корзину -->
+            
+            
+            @if($watch->stock > 0)    
             <button class="garbidge" data-id="{{ $watch->id }}">Добавить в корзину</button>
+            @else
+                <button class="disabled-btn" disabled>Нет в наличии</button>
+            @endif
         </div>
 
         <!-- Блок характеристик из JSON-поля specs -->

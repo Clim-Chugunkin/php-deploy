@@ -43,6 +43,10 @@
     grid-template-columns: 0.5fr 2fr 2fr;
 }
 
+.my-grid-cols-4 > :is(.my-grid-head, .my-grid-row) {
+    grid-template-columns: 0.5fr 2fr 2fr 1fr;
+}
+
 .my-grid-cols-5 > :is(.my-grid-head, .my-grid-row) {
     grid-template-columns: repeat(5, 1fr);
 }

@@ -5,10 +5,24 @@ use App\Http\Controllers\MyController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\InfoController;
+use App\Http\Controllers\TBankController;
+
 
 Route::get('/', [MyController::class, 'home'])->name('home');
 
-Route::get('/watches/sorted/types/{type:slug}', [MyController::class, 'getWatchesByType']);
+Route::get('/Tbank', [TBankController::class, 'getData'])->name('tbank');
+
+Route::get('/watches/sorted/types/{type:slug}', [MyController::class, 'getWatchesByType'])->name('watch.sorted');
+
+Route::get('/order/{order}/pay', [OrderController::class, 'pay'])->name('order.pay');
+
+//success url
+Route::get('/order/{order}/paid', [OrderController::class,'paid'])->name('order.paid');
+
+Route::get('orders/status/{order}',[OrderController::class, 'getOrderStatus'])->name('order.status');
+
+Route::patch('orders/status/change/{order}',[OrderController::class, 'changeStatus'])->name('status.change');
 
 
 
@@ -33,6 +47,16 @@ Route::post('orders/confirm', [OrderController::class, 'confirm'])->name('order.
 
 Route::get('orders/', [OrderController::class, 'userOrders'])->name('user.orders');
 Route::get('orders/{order}',[OrderController::class, 'getDetailedOrder'])->name('order.detailed');
+//марщруты футера
+Route::get('/delivery',[InfoController::class,'delivery'])->name('delivery');
+Route::get('/warranty',[InfoController::class,'warranty'])->name('warranty');
+Route::get('/contacts',[InfoController::class,'contacts'])->name('contacts');
+Route::get('/offer',[InfoController::class,'offer'])->name('offer');
+
+Route::get('/pdh',[InfoController::class,'pdh'])->name('pdh');//politic of  data handling
+
+
+
 
 
 

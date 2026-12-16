@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'tbank' => [
+    'terminal' => env('TBANK_TERMINAL'),
+    'secret'   => env('TBANK_SECRET'),
+    'url'      => env('TBANK_URL', 'http://localhost:8080'),
+    ],
+
 ];

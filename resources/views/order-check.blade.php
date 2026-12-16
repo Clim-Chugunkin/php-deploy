@@ -1,6 +1,7 @@
 @extends('app')
 @section('title', 'Оформление заказа')
 @section('content')
+<div class="cart-detailed-container">
 <h1 class="title-caption">Оформление заказа</h1>
     
     <form class="form-checkout" action="{{route('order.confirm')}}" method="POST">
@@ -39,17 +40,26 @@
         <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
             <input type="radio" name="payment_method" value="online" class="mr-3" >
             <div>
-                <span class="font-semibold block">Онлайн на сайте</span>
+                <span class="font-semibold ">Онлайн на сайте</span>
                 <span class="text-xs text-gray-500">Банковская карта, СБП</span>
             </div>
         </label>
 
         <!-- Вариант 2: Оплата на месте -->
         <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
-            <input type="radio" name="payment_method" value="cash" class="mr-3" >
+            <input type="radio" name="payment_method" value="cash" class="" >
             <div>
-                <span class="font-semibold block">При получении </span>
-                <span class="text-xs text-gray-500">наличными или картой </span>
+                <span class="">При получении </span>
+                <span class="">наличными или картой </span>
+            </div>
+        </label>
+    </div>
+    <div class="form-group">
+        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+        <input type="checkbox" name="approval" required class="mr-3">
+        <div>
+                <span class="">Я согласен с условиями Публичной оферты и </span>
+                <span class="">Политикой обработки персональных данных </span>
             </div>
         </label>
     </div>
@@ -81,5 +91,6 @@
         <h2 class="curt-total-price ">К оплате </h2>
         <p id="price" class="bold">{{ number_format($cart->getTotalPrice(), 0, '.', ' ') }} ₽</p>
     </div>
+</div>
 </div>
 @endsection('content')

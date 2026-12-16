@@ -6,25 +6,28 @@
 @if($orders->isEmpty())
         <h1>No Orders</h1>
     @else
-        <div class="my-grid-cols-3">
-            <!-- Шапка таблицы -->
-             <div class="my-grid-head">
-                <div class="">Дата</div>
-                <div>Почта</div>
-                <div class="end">Сумма</div>      
+        @foreach($orders as $order)
+            <div class="order-card" data-url="{{route('order.detailed',$order->id)}}">
+                <div class="left-side" >
+                    <p>Заказ № {{$order->id}}</p>
+                    <p>{{$order->created_at->format('d.m.Y')}}</p>
+                    <p>{{$order->status->label()}}/{{$order->payment_status->label()}}</p>
+                </div>
+                
+                <div class="right-side">
+                    @foreach($order->items as $item)
+                        <img src="{{$item->watch->image_url}}" >
+                    @endforeach
+                    <p>{{$order->total}}</p>
+                </div>
             </div>
-            
-            @foreach($orders as $order)
-                <div class="my-grid-row" data-url="{{route('order.detailed',$order->id)}}">
-                    <div class="">{{$order->created_at->format('d.m.Y')}}</div>    
-                    <div >{{$order->email}}</div>
-                    <div class="end">{{$order->total}}</div> 
-                </div>     
-            @endforeach
-        </div>
+
+        @endforeach
+
+
     @endif
 <script>
-            document.querySelectorAll('.my-grid-row').forEach(card=>{
+            document.querySelectorAll('.order-card').forEach(card=>{
               card.addEventListener('click',(e)=>{
                 if (!(e.target.classList.contains('btn'))) {
                 window.location.href = card.dataset.url;    

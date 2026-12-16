@@ -4,11 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Cart;
+use App\Models\Type;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Support\Facades\DB;
 use App\Notifications\OrderCreateNotification;
 use Illuminate\Support\Facades\Notification;
+use App\Services\TBankService;
+use Illuminate\Validation\Rule;
+use App\OrderStatus;
+
 
 
 
@@ -25,7 +30,7 @@ class OrderController extends Controller
         return view('order-check',compact('cart'));
     }
 
-    public function confirm(Request $request){
+    public function confirm(Request $request, TBankService $tBankService){
         $validationRules = [ 'name' =>'required|string|max:255',
                              'phone' => 'required|string|max:255',
                              'email' => 'required|string|max:255',
@@ -68,6 +73,12 @@ class OrderController extends Controller
                 $cart->delete();
                 return $order;
             });
+
+            //если оплата картой то формируем запрос к банку
+            if($validated['payment_method'] === 'online'){
+                return $this->pay($order,$tBankService);
+            }
+            
             Notification::route('mail', $order->email)
                     ->notify(new OrderCreateNotification($order));
             return redirect()->route('home');
@@ -88,8 +99,10 @@ class OrderController extends Controller
     }
 
     public function userOrders(){
+        $types = Type::all();
         if (auth()->check()) {
-            $orders = Order::where('user_id', auth()->id())
+            $orders = Order::with('items.watch')
+                            ->where('user_id', auth()->id())
                             ->orderBy('created_at','desc')
                             ->get();
             
@@ -97,11 +110,114 @@ class OrderController extends Controller
             return redirect()->route('home');
         }
 
-        return view('orders', compact('orders'));
+
+        return view('orders', compact('orders','types'));
 
     }
 
     public function getDetailedOrder(Order $order){
-        return view('order-detailed', compact('order'));
+        if (auth()->check()){
+            if (auth()->id() == $order->user_id){
+                $types = Type::all();
+                return view('order-detailed', compact('order','types'));
+            }
+        }else{
+            return redirect()->route('login');
+        }
+
+        
+    }
+
+ 
+    public function pay(Order $order, TBankService $tBankService)
+    {
+        $order->load('items.watch');
+
+        $receiptItems = [];
+    
+        foreach ($order->items as $item) {
+            // Используем round(), чтобы не потерять копейку из-за float
+            $priceInKopecks = (int) round(($item->price ?? $item->watch->price) * 100);
+            $quantity = $item->quantity ?? 1;
+    
+            $receiptItems[] = [
+                'Name'          => mb_substr($item->watch->model, 0, 128),
+                'Price'         => $priceInKopecks,
+                'Quantity'      => $quantity,
+                'Amount'        => $priceInKopecks * $quantity,
+                'Tax'           => 'none',
+                'PaymentMethod' => 'full_prepayment',
+                'PaymentObject' => 'commodity',
+            ];
+        }
+    
+        $amountInPennies = (int) round($order->total * 100);
+    
+        $payload = [
+            'OrderId'         => (string) $order->id,
+            'Amount'          => $amountInPennies,
+            'Description'     => "Оплата заказа №{$order->id}",
+            'Language'        => 'ru',
+            'SuccessURL'      => route('order.paid',$order->id),
+            'FailURL'         => 'fail url',
+            'NotificationURL' => route('tbank.callback'),
+            'Receipt'         => [
+                'Email'    => auth()->user()->email ?? 'customer@test.ru',
+                'Taxation' => 'usn_income',
+                'Items'    => $receiptItems,
+            ],
+        ];
+    
+        $response =  $tBankService->initPayment($payload);  
+        //return $response;
+        if ($response['success'] == true){
+            return redirect()->away($response['payment_url']);
+        }
+
+        return ['error' => $result['message']];
+    }
+
+    public function handle(Request $request, TBankService $tBankService){
+        $data = $request->all();
+        
+        $order = Order::find($data['orderId']);
+        if (!$order){
+            return response('OK',200);
+        }
+
+        if (($data['Status'] ?? '') === 'CONFIRMED') {
+            // Если заказ еще не отмечен как оплаченный — обновляем статус
+            if ($order->payment_status !== 'paid') {
+                //$order->update(['payment_status' => 'paid']);
+            }
+        }
+        return response('OK', 200);
+    }
+
+    public function paid(Order $order){
+
+        //если оплачено отправляем к заказам
+        if ($order->payment_status === 'paid'){
+            return redirect()->route('user.orders');
+        }
+        //если нет то на страницу ожидания
+        return view('pending',compact('order'));
+    }
+
+    public function getOrderStatus(Order $order){
+        return response()->json([
+            'payment_status' => $order->payment_status,
+        ]);
+    }
+
+    public function changeStatus(Request $request, Order $order){
+        $data = $request->validate([
+            // Проверяем, что пришло именно одно из допустимых значений Enum
+            'status' => ['required', Rule::enum(OrderStatus::class)],
+        ]);
+    
+        // Передаем в update() именно МАССИВ $data (в нем уже лежит ['status' => '...'])
+        $order->update($data);
+        return  back()->with('success', 'Статус заказа успешно обновлен!');
     }
 }

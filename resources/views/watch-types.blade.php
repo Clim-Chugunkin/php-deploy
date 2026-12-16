@@ -10,7 +10,11 @@
                             <p>{{$watch->price}}</p>
                             <p>Р</p>
                         </div>
-                        <button class="garbidge">В корзину</button>
+                        @if($watch->stock > 0)    
+                            <button class="garbidge" data-id="{{ $watch->id }}">В корзину</button>
+                         @else
+                             <button class="disabled-btn" disabled>Нет в наличии</button>
+                        @endif
                     </div>        
             @endforeach
         </div>

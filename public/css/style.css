@@ -34,6 +34,21 @@ table {
 
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #FAFAFA;
+}
+
+.main-content {
+  min-height: 50vh;
+}
+
+.centered {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* Контейнер для поиска */
@@ -110,17 +125,22 @@ body {
   margin-top: auto;
 }
 
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px 16px 0;
+.disabled-btn {
+  width: 100%;
+  padding: 10px 15px; /* Меньше внутренние отступы кнопки */
+  background-color: #4d4a4a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  margin-top: auto;
 }
-@media (min-width: 1100px) {
-  .main {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+
+.content {
+  flex: 1;
 }
 
 .container {
@@ -248,6 +268,17 @@ body {
   .catalog-content {
     display: flex;
   }
+}
+
+.header {
+  background-color: #EBEBEB;
+  padding: 20px 0;
+}
+
+header {
+  background-color: white;
+  border-radius: 10px;
+  padding: 10px;
 }
 
 .logo > h1 {
@@ -447,6 +478,45 @@ body {
   background-color: #333333;
 }
 
+.order-card {
+  display: flex;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  gap: 20px;
+}
+
+.order-card:hover {
+  cursor: pointer;
+  border: 1px solid lightgray;
+}
+
+.left-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.right-side {
+  display: flex;
+  gap: 10px;
+  flex: 3;
+  align-items: center;
+  padding-right: 20px;
+}
+.right-side img {
+  height: 100px;
+  display: block;
+}
+.right-side p:last-child {
+  margin-left: auto;
+}
+
 .card-watch-body {
   color: #333;
   max-width: 1000px;
@@ -588,6 +658,10 @@ h1 {
 
 .my-grid-cols-3 > :is(.my-grid-head, .my-grid-row) {
   grid-template-columns: 0.5fr 2fr 2fr;
+}
+
+.my-grid-cols-4 > :is(.my-grid-head, .my-grid-row) {
+  grid-template-columns: 0.5fr 2fr 2fr 1fr;
 }
 
 .my-grid-cols-5 > :is(.my-grid-head, .my-grid-row) {
@@ -901,6 +975,9 @@ select:focus {
 .form-checkout {
   max-width: 800px;
   align-self: center;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
 }
 
 .curt-body {
@@ -965,6 +1042,7 @@ select:focus {
   background-color: #fff;
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Мягкая тень */
+  margin-top: 20px;
 }
 
 .curt-items-container {
@@ -1020,12 +1098,16 @@ select:focus {
     position: sticky;
   }
 }
+.cart-detailed-container {
+  display: flex;
+  flex-direction: column;
+}
+
 .user-card {
   display: flex;
   flex-direction: column;
   justify-content: center;
   max-width: 300px;
-  align-self: center;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -1039,6 +1121,216 @@ select:focus {
 .btn-logout {
   display: block;
   width: 100%;
+}
+
+.user-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.footer {
+  background-color: #EBEBEB;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 0;
+}
+
+.footer-container-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 150px;
+}
+
+.footer-column-right {
+  margin-left: auto;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+.footer-column h2 {
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  text-decoration: none;
+  display: block;
+  color: #1a1a1a;
+  padding: 5px 0px;
+  font-size: 0.9em;
+}
+
+.pay-systems {
+  display: flex;
+  gap: 10px;
+}
+
+.pay-system {
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  height: 30px;
+}
+.pay-system img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.footer-container-inn {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-info {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  padding: 5px;
+}
+
+.footer-line {
+  width: 100%; /* Длина черты */
+  height: 2px; /* Толщина черты */
+  background-color: black; /* Цвет черты */
+  border: none; /* Убираем стандартную рамку тега hr */
+  margin: 10px auto;
+}
+
+.footer-info-right p {
+  white-space: nowrap;
+}
+
+/* 1. Общий контейнер сетки (центрирует всю колонку на странице) */
+.info-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  justify-items: center; /* Ставит блоки ровно по центру экрана */
+  max-width: 800px; /* Ограничивает ширину, чтобы текст не растягивался в длинную строку */
+  margin: 40px auto; /* Центрирует сам контейнер и даёт отступы сверху/снизу */
+  padding: 0 16px; /* Отступы по бокам для мобильных устройств */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 2. Внутренние обёртки сохраняют сетку для карточек внутри */
+.delivery,
+.delivery-pay {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+/* 3. Стили самой карточки (.block) — контент строго слева */
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Прижимает все элементы к левому краю */
+  text-align: left; /* Выравнивает текст по левому краю */
+  width: 100%;
+  box-sizing: border-box; /* Чтобы padding не ломал ширину 100% */
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 4. Заголовки карточек (h1) */
+.block h1, article h1, .requisites-heading {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+}
+
+/* 5. Подзаголовки в блоке оплаты (h2) */
+.block h2, section h2 {
+  margin: 18px 0 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* 6. Обычный текст (p) */
+.block p, .block li, section li {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* Убираем лишний нижний отступ у последнего абзаца в карточке */
+.block p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-box {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 20px 24px 20px 56px; /* Место слева под иконку */
+  background-color: #fffbeb; /* Мягкий тёплый фон */
+  border: 1px solid #fde68a; /* Тонкая рамка по периметру */
+  border-left: 4px solid #d97706; /* Яркая акцентная полоса слева */
+  border-radius: 10px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* Выделяем обращение «Уважаемые покупатели!» как мини-заголовок */
+.notice-box strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #92400e;
+}
+
+/* Добавляем иконку внимания через псевдоэлемент */
+.notice-box::before {
+  content: "!";
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d97706;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 50%;
+}
+
+.clause-num {
+  font-weight: bold;
+  color: black;
+  font-size: 1em;
+}
+
+section ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sub-list {
+  padding-left: 30px;
+  margin-top: 10px;
+  list-style: disc;
 }
 
 /*# sourceMappingURL=style.css.map */

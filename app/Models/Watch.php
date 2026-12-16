@@ -11,7 +11,7 @@ use App\Models\FeaturedWatch;
 
 class Watch extends Model
 {
-    protected $fillable = ['brand', 'type_id','model', 'image','price', 'specs'];
+    protected $fillable = ['brand', 'type_id','model', 'image','price', 'specs','stock'];
     protected $appends = ['image_url'];
     //
 

@@ -6,6 +6,7 @@
 @if(!$user)
         <h1 class="title-caption">Необходима регистрация</h1>
     @else
+    <div class="user-content">
     <div class="user-card">
         <img src="{{asset('images/login.png')}}">
         <div class="my-grid-cols-2-prof">
@@ -22,6 +23,7 @@
             @csrf
             <button type="submit" class="garbidge btn-logout">Выход</button>
         </form>
+    </div>
     </div>
     
 @endif 

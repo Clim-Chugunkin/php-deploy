@@ -29,15 +29,21 @@ class MyController extends Controller
         $watches = Watch::all();
         $bannerWatch = null;
         $types = Type::all();
+        
 
-        $featuredWatches = FeaturedWatch::with('watch')->get();
+        $featuredWatches = FeaturedWatch::with('watch')
+                                ->get()
+                                ->sortByDesc(function ($item){
+                                    return $item->watch->stock ?? 0;
+                                })
+                                ->values();
 
         if ($featuredWatches->isNotEmpty()){
-            $randomKey = $featuredWatches->keys()->random();
-            $bannerWatch = $featuredWatches->pull($randomKey)->watch;
+            
+            $bannerWatch = $featuredWatches->pull(0)->watch;
 
         }else{
-            $bannerWatch = $watches->first();
+            $bannerWatch = Watch::orderBy('stock', 'desc')->first();
         }
 
         return view('home',compact('watches','bannerWatch','types','featuredWatches'));
@@ -76,6 +82,8 @@ class MyController extends Controller
 
     public function addToCurt(Request $request){
         $productId = $request->product_id;
+
+        $watch = Watch::find($productId);
         
         $cart = null;
 
@@ -98,10 +106,12 @@ class MyController extends Controller
         }
          
         
-        CartItem::create([
-            'cart_id'=>$cart->id,
-            'watch_id'=>$productId,
-        ]);
+        if ($watch && $watch->stock > 0 ){
+            CartItem::create([
+                'cart_id'=>$cart->id,
+                'watch_id'=>$productId,
+            ]);    
+        }
         
         return response()->json([
             'count'=>$cart->items()->sum('quantity')
@@ -115,6 +125,8 @@ class MyController extends Controller
         } else {
             $cart = Cart::where('session_id', session()->getId())->first();
         }
+
+        
 
         return view('curt',compact('cart'));
     }
@@ -139,6 +151,7 @@ class MyController extends Controller
     public function getWatchesByType(Type $type){
         
         $watches = Watch::where('type_id',$type->id)->get();
+        
         
         return view('watch-types',compact('watches'));
     }

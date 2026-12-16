@@ -46,6 +46,11 @@
         <input type="number" name="price" step="0.01" min="0" required placeholder="Введите цену часов" value="{{$watch?->price ?? old('price')}}">
     </div>
 
+    <div class="form-group">
+        <label>Остаток на складе</label>
+        <input type="number" name="stock" step="1" min="0" required placeholder="Введите остаток" value="{{$watch?->stock ?? old('stock')}}">
+    </div>
+
     <div class="form-group mb-3">
     <label class="main-label">Главное изображение часов</label>
     

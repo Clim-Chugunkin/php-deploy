@@ -8,19 +8,7 @@
     </head>
 <body>
    <nav class="admin-panel"> 
-        @if(session('success'))
-            <div class="messages">
-                <a href="{{route('mainAdminPage')}}">&#11164 {{session('success')}}</a>
-            </div>
-        @endif
-
-        @if($errors->any())
-            @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-            @endforeach
-        @endif    
-        
-        <ul class="admin-menu">
+        <ul class="admin-menu centered">
             <li>
             <a href="{{ route('home') }}">Сайт</a>        
             </li>
@@ -43,6 +31,10 @@
 
         </ul>
     </nav>
-   @yield('content')   
+    <div class="admin-content">
+        <div class="admin-content-content centered">
+            @yield('content')           
+        </div>
+    </div>
 </body> 
 </html>

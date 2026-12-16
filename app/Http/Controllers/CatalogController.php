@@ -27,6 +27,7 @@ class CatalogController extends Controller
 
         $validationRules = ['model'=>'required|string|max:255',
                             'price'=>'required|numeric|min:0',
+                            'stock'=>'required|numeric|min:0',
                             'brand'=>'required|string|max:100',
                             'type_id'=>'nullable|exists:types,id',
                             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
@@ -61,7 +62,6 @@ class CatalogController extends Controller
 
             // 4. Добавляем отформатированные specs обратно в массив для базы данных
             $validated['specs'] = $formattedSpecs;
-
             // 5. Сохраняем в базу
             if($watch){
                 $watch->update($validated);    

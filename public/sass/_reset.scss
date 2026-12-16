@@ -32,4 +32,18 @@ table {
 
 body{
 	font-family: $font-family;
-}  
+	display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+	background-color: #FAFAFA;
+}
+.main-content  {
+	min-height: 50vh;
+}
+
+.centered{
+	max-width: $content-width;
+	margin: 0 auto;
+}

@@ -32,7 +32,13 @@
                         <p>{{$bannerWatch->specs['power_reserve']}}</p>
                     </div>
                 </div>
-                <button class="garbidge" data-id="{{ $bannerWatch->id }}">В корзину</button>
+                
+                @if($bannerWatch->stock > 0)    
+                    <button class="garbidge" data-id="{{ $bannerWatch->id }}">В корзину</button>
+                @else
+                    <button class="disabled-btn" disabled>Нет в наличии</button>
+                @endif
+
             </div>
             </div>
         </div>
@@ -58,7 +64,11 @@
                             <p>{{$watch->watch->price}}</p>
                             <p>Р</p>
                         </div>
-                        <button class="garbidge" data-id="{{ $watch->watch->id }}">В корзину</button>
+                        @if($watch->watch->stock > 0)    
+                            <button class="garbidge" data-id="{{ $watch->watch->id }}">В корзину</button>
+                        @else
+                            <button class="disabled-btn" disabled>Нет в наличии</button>
+                        @endif    
                     </div>        
             @endforeach
         </div>
@@ -71,8 +81,8 @@
             </div>
 
             <div class="advant">
-                <h1>15</h1>
-                <p>15 лет гарантии и сервисной поддержки</p>
+                <h1>1</h1>
+                <p>1 год гарантии и сервисной поддержки</p>
             </div>
 
             <div class="advant">
@@ -80,6 +90,5 @@
                 <p>Вся часы полностью сертифицированы</p>
             </div>
         </div>
-    </div>
-</body>
+</div>
 @endsection('content')

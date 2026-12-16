@@ -6,10 +6,48 @@
 //         });
 //     });
 // });
+let toastTimer;
+// Вспомогательная функция для показа тоста
+function showCartToast(message = 'Товар добавлен в корзину') {
+    let toast = document.getElementById('cart-toast');
+    
+    // Если блока тоста еще нет в HTML, создадим его автоматически
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'cart-toast';
+        Object.assign(toast.style, {
+            position: 'fixed',
+            bottom: '20px',
+            right: '20px',
+            background: '#1e293b',
+            color: '#fff',
+            padding: '12px 20px',
+            borderRadius: '8px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+            zIndex: '9999',
+            transition: 'opacity 0.3s ease',
+            opacity: '0',
+            pointerEvents: 'none'
+        });
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.style.opacity = '1';
+
+    // Сбрасываем старый таймер, если кликнули несколько раз подряд
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+    }, 3000);
+}
+
+
 
 document.querySelectorAll('.garbidge').forEach(card => {
     card.addEventListener('click', (e) => {
         const productId = card.dataset.id;
+        const originalHTML = card.innerHTML;
         // Передаем для записи в корзину
         fetch(window.AppConfig.routes.cartAdd, {
             method: 'POST',
@@ -30,6 +68,18 @@ document.querySelectorAll('.garbidge').forEach(card => {
                 console.log(data.count);
                 counter.textContent = data.count;
             }
+            // 2. Показываем тост
+            showCartToast('Часы добавлены в корзину ✓');
+
+            // 3. Меняем кнопку и запускаем таймер на возврат
+            card.textContent = 'В корзине ✓';
+            card.classList.add('is-added'); // Можно стилизовать в CSS (например, зеленый фон)
+
+            setTimeout(() => {
+                card.textContent = originalHTML;
+                card.classList.remove('is-added');
+                card.dataset.loading = 'false';
+            }, 2000);
         })
     });
 });
